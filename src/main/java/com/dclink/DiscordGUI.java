@@ -2,6 +2,7 @@
 package com.dclink;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -14,6 +15,9 @@ import java.util.List;
 public class DiscordGUI {
 
     private final DcLink plugin;
+
+    private final LegacyComponentSerializer serializer =
+            LegacyComponentSerializer.legacySection();
 
     public DiscordGUI(DcLink plugin) {
         this.plugin = plugin;
@@ -28,21 +32,17 @@ public class DiscordGUI {
         );
 
         Inventory inventory = Bukkit.createInventory(
-                holder,
-                27,
-                Component.text(title.replace("&", "§"))
+                holder, 27, serializer.deserialize(
+                        title.replace('&', '§')
+                )
         );
 
         holder.setInventory(inventory);
 
-        ItemStack filler = createItem(
-                Material.PURPLE_STAINED_GLASS_PANE,
-                " ",
-                List.of()
-        );
-
         for (int slot = 0; slot < 27; slot++) {
-            inventory.setItem(slot, filler);
+            inventory.setItem(slot, createItem(
+                    Material.PURPLE_STAINED_GLASS_PANE, " ", List.of()
+            ));
         }
 
         inventory.setItem(10, createItem(
@@ -98,10 +98,14 @@ public class DiscordGUI {
         ItemStack item = new ItemStack(material);
         ItemMeta meta = item.getItemMeta();
 
-        meta.displayName(Component.text(name.replace("&", "§")));
+        meta.displayName(serializer.deserialize(
+                name.replace('&', '§')
+        ));
 
         meta.lore(lore.stream()
-                .map(line -> Component.text(line.replace("&", "§")))
+                .map(line -> serializer.deserialize(
+                        line.replace('&', '§')
+                ))
                 .toList());
 
         item.setItemMeta(meta);
