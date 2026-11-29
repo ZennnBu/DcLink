@@ -4,8 +4,8 @@ package com.dclink;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.scheduler.BukkitTask;
 
 public class AnnouncementManager {
@@ -28,8 +28,10 @@ public class AnnouncementManager {
                 "announcement.interval", 300
         );
 
-        if (seconds < 1 || seconds > Long.MAX_VALUE / 20) {
-            plugin.getLogger().warning("Invalid announcement interval!");
+        if (seconds < 1) {
+            plugin.getLogger().warning(
+                    "Announcement interval must be greater than zero!"
+            );
             return;
         }
 
@@ -43,7 +45,7 @@ public class AnnouncementManager {
         );
 
         plugin.getLogger().info(
-                "Discord announcements started: " + seconds + " seconds"
+                "Discord announcements started: " + seconds + " seconds."
         );
     }
 
@@ -60,29 +62,35 @@ public class AnnouncementManager {
 
     private void broadcastAnnouncement() {
 
-        String message = plugin.getConfig().getString(
-                "announcement.message",
-                "&dJoin our Discord community!"
-        );
-
         String link = plugin.getConfig().getString(
                 "discord.link",
-                "https://discord.gg/yourinvite"
+                "https://discord.com"
         );
 
-        Bukkit.broadcastMessage(
-                ChatColor.translateAlternateColorCodes('&', message)
+        String message = plugin.getConfig().getString(
+                "announcement.message",
+                "&d&lDISCORD &8» &fJoin our Discord community!"
         );
 
-        Component open = Component.text(
-                "[ OPEN DISCORD ]", NamedTextColor.AQUA
+        message = message.replace("%discord%", link);
+
+        Component announcement =
+                LegacyComponentSerializer.legacyAmpersand()
+                        .deserialize(message);
+
+        Component openButton = Component.text(
+                "[ OPEN DISCORD ]",
+                NamedTextColor.AQUA
         ).clickEvent(ClickEvent.openUrl(link));
 
-        Component copy = Component.text(
-                "[ COPY LINK ]", NamedTextColor.LIGHT_PURPLE
+        Component copyButton = Component.text(
+                "[ COPY LINK ]",
+                NamedTextColor.LIGHT_PURPLE
         ).clickEvent(ClickEvent.copyToClipboard(link));
 
-        Bukkit.broadcast(open);
-        Bukkit.broadcast(copy);
+        Bukkit.broadcast(announcement);
+        Bukkit.broadcast(
+                openButton.append(Component.space()).append(copyButton)
+        );
     }
 }
