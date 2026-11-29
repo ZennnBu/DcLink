@@ -1,13 +1,12 @@
 
 package com.dclink;
 
-import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
-import org.bukkit.scheduler.BukkitTask;
-
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
+import org.bukkit.scheduler.BukkitTask;
 
 public class AnnouncementManager {
 
@@ -21,19 +20,16 @@ public class AnnouncementManager {
     public void start() {
         stop();
 
-        if (!plugin.getConfig().getBoolean(
-                "discord.announcement.enabled", true)) {
+        if (!plugin.getConfig().getBoolean("announcement.enabled", true)) {
             return;
         }
 
-        String interval = plugin.getConfig().getString(
-                "discord.announcement.interval", "30m");
+        long seconds = plugin.getConfig().getLong(
+                "announcement.interval", 300
+        );
 
-        long seconds = parseTime(interval);
-
-        if (seconds <= 0) {
-            plugin.getLogger().warning(
-                    "Invalid announcement interval: " + interval);
+        if (seconds < 1 || seconds > Long.MAX_VALUE / 20) {
+            plugin.getLogger().warning("Invalid announcement interval!");
             return;
         }
 
@@ -47,7 +43,8 @@ public class AnnouncementManager {
         );
 
         plugin.getLogger().info(
-                "Discord announcements started: " + interval);
+                "Discord announcements started: " + seconds + " seconds"
+        );
     }
 
     public void stop() {
@@ -64,8 +61,8 @@ public class AnnouncementManager {
     private void broadcastAnnouncement() {
 
         String message = plugin.getConfig().getString(
-                "discord.announcement.message",
-                "&aJoin our Discord community!"
+                "announcement.message",
+                "&dJoin our Discord community!"
         );
 
         String link = plugin.getConfig().getString(
@@ -78,46 +75,14 @@ public class AnnouncementManager {
         );
 
         Component open = Component.text(
-                "[ OPEN DISCORD ]",
-                NamedTextColor.GREEN
+                "[ OPEN DISCORD ]", NamedTextColor.AQUA
         ).clickEvent(ClickEvent.openUrl(link));
 
         Component copy = Component.text(
-                "[ COPY LINK ]",
-                NamedTextColor.LIGHT_PURPLE
+                "[ COPY LINK ]", NamedTextColor.LIGHT_PURPLE
         ).clickEvent(ClickEvent.copyToClipboard(link));
 
         Bukkit.broadcast(open);
         Bukkit.broadcast(copy);
-    }
-
-    private long parseTime(String time) {
-
-        if (time == null || time.length() < 2) {
-            return -1;
-        }
-
-        try {
-            String number = time.substring(
-                    0, time.length() - 1);
-
-            char unit = Character.toLowerCase(
-                    time.charAt(time.length() - 1));
-
-            long value = Long.parseLong(number);
-
-            if (value <= 0) {
-                return -1;
-            }
-
-            return switch (unit) {
-                case 'm' -> Math.multiplyExact(value, 60L);
-                case 'h' -> Math.multiplyExact(value, 3600L);
-                default -> -1;
-            };
-
-        } catch (NumberFormatException | ArithmeticException e) {
-            return -1;
-        }
     }
 }
