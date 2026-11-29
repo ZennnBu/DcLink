@@ -1,10 +1,12 @@
 
 package com.dclink;
 
+import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class DcLink extends JavaPlugin {
+public class DcLink extends JavaPlugin {
 
+    private DiscordGUI discordGUI;
     private AnnouncementManager announcementManager;
 
     @Override
@@ -12,28 +14,26 @@ public final class DcLink extends JavaPlugin {
 
         saveDefaultConfig();
 
-        getCommand("discord").setExecutor(
-                new DiscordCommand(this)
+        discordGUI = new DiscordGUI(this);
+
+        getCommand("discord").setExecutor(new DiscordCommand(this));
+
+        Bukkit.getPluginManager().registerEvents(
+                new DiscordGUIListener(this), this
         );
 
         announcementManager = new AnnouncementManager(this);
         announcementManager.start();
 
-        getLogger().info("DcLink enabled successfully!");
-        getLogger().info("Discord system is ready!");
+        getLogger().info("DcLink v2.0.0 enabled!");
     }
 
     @Override
     public void onDisable() {
-
-        if (announcementManager != null) {
-            announcementManager.stop();
-        }
-
         getLogger().info("DcLink disabled!");
     }
 
-    public AnnouncementManager getAnnouncementManager() {
-        return announcementManager;
+    public DiscordGUI getDiscordGUI() {
+        return discordGUI;
     }
 }
