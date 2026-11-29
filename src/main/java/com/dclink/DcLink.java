@@ -30,10 +30,22 @@ public class DcLink extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (announcementManager != null) {
+            announcementManager.stop();
+        }
+
         getLogger().info("DcLink disabled!");
     }
 
     public DiscordGUI getDiscordGUI() {
         return discordGUI;
+    }
+
+    public void reloadDcLink() {
+        reloadConfig();
+
+        if (announcementManager != null) {
+            announcementManager.restart();
+        }
     }
 }
