@@ -40,14 +40,15 @@ public class DiscordCommand implements CommandExecutor {
         }
 
         if (args[0].equalsIgnoreCase("reload")) {
-            plugin.reloadConfig();
+            plugin.reloadDcLink();
             sender.sendMessage(color("&aDcLink configuration reloaded!"));
             return true;
         }
 
         if (args.length >= 3 && args[1].equalsIgnoreCase("set")) {
 
-            String value = String.join(" ", Arrays.copyOfRange(args, 2, args.length));
+            String value = String.join(" ",
+                    Arrays.copyOfRange(args, 2, args.length));
 
             switch (args[0].toLowerCase()) {
 
@@ -75,7 +76,7 @@ public class DiscordCommand implements CommandExecutor {
             return true;
         }
 
-        if (args.length == 4
+        if (args.length == 5
                 && args[0].equalsIgnoreCase("anc")
                 && args[1].equalsIgnoreCase("time")
                 && args[2].equalsIgnoreCase("set")) {
@@ -90,6 +91,8 @@ public class DiscordCommand implements CommandExecutor {
 
                 plugin.getConfig().set("announcement.interval", seconds);
                 plugin.saveConfig();
+
+                plugin.reloadDcLink();
 
                 sender.sendMessage(color("&aAnnouncement interval set to "
                         + seconds + " seconds!"));
