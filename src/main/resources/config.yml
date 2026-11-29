@@ -1,18 +1,12 @@
 
-# DcLink Configuration
-
 discord:
   link: "https://discord.gg/yourinvite"
+  message: "&dJoin our Discord community!"
 
-  message: "&a&lJoin Our Server's &5&lDISCORD!"
+gui:
+  title: "&8✦ &5Discord &8✦"
 
-  title:
-    enabled: true
-    line1: "&a&lJoin Our Server's"
-    line2: "&5&lDISCORD !"
-
-  announcement:
-    enabled: true
-    message: "&aJoin our Discord community!"
-    interval: "30m"
-    
+announcement:
+  enabled: true
+  message: "&d&lDISCORD &8» &fJoin our Discord: &bhttps://discord.gg/yourinvite"
+  interval: 300
