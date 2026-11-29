@@ -1,19 +1,19 @@
 
 name: DcLink
-version: 1.0.0
+version: 2.0.0
 main: com.dclink.DcLink
-api-version: '26.2'
-author: DcLink
-description: Discord Integration System
+api-version: '1.21'
+author: ZennnBu
+description: Professional Discord Integration GUI
 
 commands:
   discord:
-    description: Discord integration commands
+    description: Opens the Discord GUI
     usage: /discord
-    aliases: [dc]
+    aliases:
+      - dc
 
 permissions:
   dclink.admin:
     description: Allows managing DcLink
     default: op
-    
