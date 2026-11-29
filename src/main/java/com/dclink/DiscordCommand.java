@@ -45,6 +45,34 @@ public class DiscordCommand implements CommandExecutor {
             return true;
         }
 
+        if (args.length == 4
+                && args[0].equalsIgnoreCase("anc")
+                && args[1].equalsIgnoreCase("time")
+                && args[2].equalsIgnoreCase("set")) {
+
+            try {
+                int seconds = Integer.parseInt(args[3]);
+
+                if (seconds < 1) {
+                    sender.sendMessage(color("&cTime must be at least 1 second."));
+                    return true;
+                }
+
+                plugin.getConfig().set("announcement.interval", seconds);
+                plugin.saveConfig();
+                plugin.reloadDcLink();
+
+                sender.sendMessage(color(
+                        "&aAnnouncement interval set to " + seconds + " seconds!"
+                ));
+
+            } catch (NumberFormatException exception) {
+                sender.sendMessage(color("&cEnter a valid number of seconds."));
+            }
+
+            return true;
+        }
+
         if (args.length >= 3 && args[1].equalsIgnoreCase("set")) {
 
             String value = String.join(" ",
@@ -71,34 +99,6 @@ public class DiscordCommand implements CommandExecutor {
                 }
 
                 default -> sender.sendMessage(color("&cUnknown setting."));
-            }
-
-            return true;
-        }
-
-        if (args.length == 5
-                && args[0].equalsIgnoreCase("anc")
-                && args[1].equalsIgnoreCase("time")
-                && args[2].equalsIgnoreCase("set")) {
-
-            try {
-                int seconds = Integer.parseInt(args[3]);
-
-                if (seconds < 1) {
-                    sender.sendMessage(color("&cTime must be at least 1 second."));
-                    return true;
-                }
-
-                plugin.getConfig().set("announcement.interval", seconds);
-                plugin.saveConfig();
-
-                plugin.reloadDcLink();
-
-                sender.sendMessage(color("&aAnnouncement interval set to "
-                        + seconds + " seconds!"));
-
-            } catch (NumberFormatException exception) {
-                sender.sendMessage(color("&cEnter a valid number of seconds."));
             }
 
             return true;
