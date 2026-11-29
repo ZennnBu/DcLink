@@ -1,12 +1,12 @@
 
 discord:
   link: "https://discord.gg/yourinvite"
-  message: "&dJoin our Discord community!"
+  message: "&d&lDISCORD &8» &fWelcome! Join our Discord community."
 
 gui:
   title: "&8✦ &5Discord &8✦"
 
 announcement:
-  enabled: true
-  message: "&d&lDISCORD &8» &fJoin our Discord: &bhttps://discord.gg/yourinvite"
+  enabled: false
+  message: "&d&lDISCORD &8» &fJoin our Discord: %discord%"
   interval: 300
