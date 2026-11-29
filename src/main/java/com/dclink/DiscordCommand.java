@@ -1,6 +1,7 @@
 
 package com.dclink;
 
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -29,6 +30,16 @@ public class DiscordCommand implements CommandExecutor {
                 sender.sendMessage("Only players can open the Discord GUI.");
                 return true;
             }
+
+            String message = plugin.getConfig().getString(
+                    "discord.message",
+                    "&dJoin our Discord community!"
+            );
+
+            player.sendMessage(
+                    LegacyComponentSerializer.legacyAmpersand()
+                            .deserialize(message)
+            );
 
             plugin.getDiscordGUI().open(player);
             return true;
@@ -62,12 +73,10 @@ public class DiscordCommand implements CommandExecutor {
                 plugin.saveConfig();
                 plugin.reloadDcLink();
 
-                sender.sendMessage(color(
-                        "&aAnnouncement interval set to " + seconds + " seconds!"
-                ));
+                sender.sendMessage(color("&aAnnouncement interval updated!"));
 
             } catch (NumberFormatException exception) {
-                sender.sendMessage(color("&cEnter a valid number of seconds."));
+                sender.sendMessage(color("&cEnter a valid number."));
             }
 
             return true;
